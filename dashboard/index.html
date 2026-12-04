@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="dot"></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tag">Protocols that record no token yet, ranked by what a launch would be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" id="model"></section>
+
+<section class="controls" aria-label="Board controls">
+  <label class="ctl grow"><span>Search</span><input id="q" type="search" placeholder="Protocol name or slug"></label>
+  <label class="ctl"><span>Category</span><select id="cat"></select></label>
+  <label class="ctl"><span>Chain</span><select id="chain"></select></label>
+  <label class="ctl"><span>Min TVL</span><select id="mintvl">
+    <option value="0">Any</option><option value="10000000">$10M+</option><option value="50000000">$50M+</option>
+    <option value="250000000">$250M+</option><option value="1000000000">$1B+</option>
+  </select></label>
+  <label class="ctl"><span>Sort by</span><select id="sort">
+    <option value="implied">Implied value</option><option value="tvl">TVL</option>
+    <option value="growth">7d growth</option><option value="age">Oldest first</option>
+  </select></label>
+  <label class="ctl check"><input id="wl" type="checkbox"><span>Watchlist only</span></label>
+  <button id="reset" type="button">Reset</button>
+</section>
+
+<div class="layout">
+  <main class="boardwrap">
+    <p class="count" id="count"></p>
+    <table class="board" id="board">
+      <thead><tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th><th class="num">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches these filters. Loosen one and the radar sweeps again.</p>
+  </main>
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</div>
+
+<section class="live" id="live"></section>
+
+<footer class="foot" id="foot"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
